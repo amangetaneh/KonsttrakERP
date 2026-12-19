@@ -1,7 +1,7 @@
 # CLI contributor guide
 
 - Read README.md before changing setup, configuration, or run commands.
-- Backend: .NET 10, ASP.NET Core controllers, Entity Framework Core with SQL Server.
+- Backend: .NET 8, ASP.NET Core controllers, Entity Framework Core with PostgreSQL by default and explicit legacy SQL Server support.
 - Client: React 18, JavaScript/JSX, Vite, Vitest, ESLint, and Prettier.
 - Use `make install`, `make test`, `make lint`, and `make build` from the root. C# warnings fail the build.
 - Run `make test-sql` on an x64 Docker host for SQL Server integration tests; this suite uses a new disposable database, never the application database.

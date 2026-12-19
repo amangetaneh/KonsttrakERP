@@ -82,10 +82,10 @@ namespace ERP.Controllers
         [HttpPost("login")]
         public async Task<ActionResult<object>> Login(LoginUserDTO loginDTO)
         {
-            var userAccount = context.UserAccounts.Where(u => u.Username == loginDTO.Username)
+            var userAccount = await context.UserAccounts.Where(u => u.Username == loginDTO.Username)
                 .Include(u => u.Employee)
                 .ThenInclude(e => e.UserRole)
-                .FirstOrDefault();
+                .FirstOrDefaultAsync();
 
             if (userAccount == null) return NotFound("User Not Found.");
 

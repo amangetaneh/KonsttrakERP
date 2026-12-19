@@ -2,13 +2,14 @@ using System.Text;
 
 namespace ERP.Configuration
 {
-    public sealed record RuntimeSettings(string ConnectionString, string SigningKey, string[] AllowedOrigins)
+    public enum DatabaseProvider { PostgreSql, SqlServer }
+
+    public sealed record RuntimeSettings(string ConnectionString, string SigningKey, string[] AllowedOrigins, DatabaseProvider Provider)
     {
         public static RuntimeSettings FromConfiguration(IConfiguration configuration)
         {
-            var connectionString = configuration.GetConnectionString("DefaultConnection");
-            if (string.IsNullOrWhiteSpace(connectionString) || connectionString.Contains("CHANGE_ME", StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Set ConnectionStrings__DefaultConnection to a valid SQL Server connection string.");
+            var provider = DatabaseConfiguration.ReadProvider(configuration);
+            var connectionString = DatabaseConfiguration.ReadConnectionString(configuration, provider);
 
             var signingKey = configuration["AppSettings:Token"];
             if (string.IsNullOrWhiteSpace(signingKey) || Encoding.UTF8.GetByteCount(signingKey) < 64 || signingKey.Contains("CHANGE_ME", StringComparison.OrdinalIgnoreCase))
@@ -20,7 +21,7 @@ namespace ERP.Configuration
                 (uri.Scheme != "http" && uri.Scheme != "https") || uri.AbsolutePath != "/" || origin.EndsWith('/') || uri.Query.Length != 0 || uri.Fragment.Length != 0 || uri.UserInfo.Length != 0))
                 throw new InvalidOperationException("Set Cors__AllowedOrigins to comma-separated HTTP(S) origins without trailing slashes.");
 
-            return new RuntimeSettings(connectionString, signingKey, origins);
+            return new RuntimeSettings(connectionString, signingKey, origins, provider);
         }
     }
 }

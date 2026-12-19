@@ -25,7 +25,7 @@ namespace ERP.Services.BulkPurchaseServices
         {
             //if (UserAccount != null && UserAccount.UserRole.CanViewPurchase != 1) return Forbid();
 
-            var bulkPurchase = _context.BulkPurchases.Where(bulk => bulk.BulkPurchaseId == id)
+            var bulkPurchase = await _context.BulkPurchases.Where(bulk => bulk.BulkPurchaseId == id)
                .Include(bulk => bulk.RequestedBy)
                .Include(bulk => bulk.ApprovedBy)
                .Include(bulk => bulk.BulkPurchaseItems)
@@ -33,7 +33,7 @@ namespace ERP.Services.BulkPurchaseServices
                .ThenInclude(item => item.Material)
                .Include(bulk => bulk.BulkPurchaseItems)
                .ThenInclude(bulkItem => bulkItem.Item.Equipment)
-               .FirstOrDefault();
+               .FirstOrDefaultAsync();
 
             if (bulkPurchase == null) throw new KeyNotFoundException("BulkPurchase Not Found.");
 

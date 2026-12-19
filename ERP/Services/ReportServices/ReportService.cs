@@ -74,18 +74,18 @@ namespace ERP.Services.ReportServices
                     break;
 
                 case PURCHASEREPORTGROUPBY.APPROVEDATE:
-                    summary = purchases.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : transfer.ApproveDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? s.First().ApproveDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = purchases.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : (transfer.ApproveDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? (s.First().ApproveDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 case PURCHASEREPORTGROUPBY.CHECKDATE:
-                    summary = purchases.GroupBy(transfer => transfer.CheckDate == null ? DateTime.MinValue.Date : transfer.CheckDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().CheckDate.HasValue ? s.First().CheckDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = purchases.GroupBy(transfer => transfer.CheckDate == null ? DateTime.MinValue.Date : (transfer.CheckDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().CheckDate.HasValue ? (s.First().CheckDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 case PURCHASEREPORTGROUPBY.PURCHASEDATE:
-                    summary = purchases.GroupBy(transfer => transfer.PurchaseDate == null ? DateTime.MinValue.Date : transfer.PurchaseDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().PurchaseDate.HasValue ? s.First().PurchaseDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = purchases.GroupBy(transfer => transfer.PurchaseDate == null ? DateTime.MinValue.Date : (transfer.PurchaseDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().PurchaseDate.HasValue ? (s.First().PurchaseDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 //week
@@ -98,8 +98,8 @@ namespace ERP.Services.ReportServices
                     summary = purchases.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Week = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -113,8 +113,8 @@ namespace ERP.Services.ReportServices
                     summary = purchases.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.CheckDate == null ? -1 : transfer.CheckDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.CheckDate == null ? -1 : transfer.CheckDate.GetValueOrDefault().Year
+                                Week = transfer.CheckDate == null ? -1 : (transfer.CheckDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.CheckDate == null ? -1 : (transfer.CheckDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -128,8 +128,8 @@ namespace ERP.Services.ReportServices
                     summary = purchases.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.PurchaseDate == null ? -1 : transfer.PurchaseDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.PurchaseDate == null ? -1 : transfer.PurchaseDate.GetValueOrDefault().Year
+                                Week = transfer.PurchaseDate == null ? -1 : (transfer.PurchaseDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.PurchaseDate == null ? -1 : (transfer.PurchaseDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -149,14 +149,14 @@ namespace ERP.Services.ReportServices
                     summary = purchases.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Month,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Month = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Month,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().ApproveDate == null ? "N/A" : $"{s.First().ApproveDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().ApproveDate == null ? "N/A" : $"{(s.First().ApproveDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -164,14 +164,14 @@ namespace ERP.Services.ReportServices
                     summary = purchases.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.CheckDate == null ? -1 : transfer.CheckDate.GetValueOrDefault().Month,
-                                Year = transfer.CheckDate == null ? -1 : transfer.CheckDate.GetValueOrDefault().Year
+                                Month = transfer.CheckDate == null ? -1 : (transfer.CheckDate ?? DateTime.MinValue).Month,
+                                Year = transfer.CheckDate == null ? -1 : (transfer.CheckDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().CheckDate == null ? "N/A" : $"{s.First().CheckDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().CheckDate == null ? "N/A" : $"{(s.First().CheckDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -179,14 +179,14 @@ namespace ERP.Services.ReportServices
                     summary = purchases.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.PurchaseDate == null ? -1 : transfer.PurchaseDate.GetValueOrDefault().Month,
-                                Year = transfer.PurchaseDate == null ? -1 : transfer.PurchaseDate.GetValueOrDefault().Year
+                                Month = transfer.PurchaseDate == null ? -1 : (transfer.PurchaseDate ?? DateTime.MinValue).Month,
+                                Year = transfer.PurchaseDate == null ? -1 : (transfer.PurchaseDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().PurchaseDate == null ? "N/A" : $"{s.First().PurchaseDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().PurchaseDate == null ? "N/A" : $"{(s.First().PurchaseDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -197,7 +197,7 @@ namespace ERP.Services.ReportServices
 
                 case PURCHASEREPORTGROUPBY.APPROVEYEAR:
                     summary = purchases.GroupBy(transfer =>
-                            transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year)
+                            transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -208,7 +208,7 @@ namespace ERP.Services.ReportServices
 
                 case PURCHASEREPORTGROUPBY.CHECKYEAR:
                     summary = purchases.GroupBy(transfer =>
-                            transfer.CheckDate == null ? -1 : transfer.CheckDate.GetValueOrDefault().Year)
+                            transfer.CheckDate == null ? -1 : (transfer.CheckDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -219,7 +219,7 @@ namespace ERP.Services.ReportServices
 
                 case PURCHASEREPORTGROUPBY.PURCHASEYEAR:
                     summary = purchases.GroupBy(transfer =>
-                            transfer.PurchaseDate == null ? -1 : transfer.PurchaseDate.GetValueOrDefault().Year)
+                            transfer.PurchaseDate == null ? -1 : (transfer.PurchaseDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -313,18 +313,18 @@ namespace ERP.Services.ReportServices
 
                 //date
                 case RECEIVEREPORTGROUPBY.PURCHASEDATE:
-                    summary = receives.GroupBy(transfer => transfer.PurchaseDate == null ? DateTime.MinValue.Date : transfer.PurchaseDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().PurchaseDate.HasValue ? s.First().PurchaseDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = receives.GroupBy(transfer => transfer.PurchaseDate == null ? DateTime.MinValue.Date : (transfer.PurchaseDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().PurchaseDate.HasValue ? (s.First().PurchaseDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 case RECEIVEREPORTGROUPBY.APPROVEDATE:
-                    summary = receives.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : transfer.ApproveDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? s.First().ApproveDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = receives.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : (transfer.ApproveDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? (s.First().ApproveDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 case RECEIVEREPORTGROUPBY.RECEIVEDATE:
-                    summary = receives.GroupBy(transfer => transfer.ReceiveDate == null ? DateTime.MinValue.Date : transfer.ReceiveDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ReceiveDate.HasValue ? s.First().ReceiveDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = receives.GroupBy(transfer => transfer.ReceiveDate == null ? DateTime.MinValue.Date : (transfer.ReceiveDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ReceiveDate.HasValue ? (s.First().ReceiveDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 //week
@@ -332,8 +332,8 @@ namespace ERP.Services.ReportServices
                     summary = receives.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.PurchaseDate == null ? -1 : transfer.PurchaseDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.PurchaseDate == null ? -1 : transfer.PurchaseDate.GetValueOrDefault().Year
+                                Week = transfer.PurchaseDate == null ? -1 : (transfer.PurchaseDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.PurchaseDate == null ? -1 : (transfer.PurchaseDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -347,8 +347,8 @@ namespace ERP.Services.ReportServices
                     summary = receives.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Week = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -362,8 +362,8 @@ namespace ERP.Services.ReportServices
                     summary = receives.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.ReceiveDate == null ? -1 : transfer.ReceiveDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.ReceiveDate == null ? -1 : transfer.ReceiveDate.GetValueOrDefault().Year
+                                Week = transfer.ReceiveDate == null ? -1 : (transfer.ReceiveDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.ReceiveDate == null ? -1 : (transfer.ReceiveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -378,14 +378,14 @@ namespace ERP.Services.ReportServices
                     summary = receives.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.PurchaseDate == null ? -1 : transfer.PurchaseDate.GetValueOrDefault().Month,
-                                Year = transfer.PurchaseDate == null ? -1 : transfer.PurchaseDate.GetValueOrDefault().Year
+                                Month = transfer.PurchaseDate == null ? -1 : (transfer.PurchaseDate ?? DateTime.MinValue).Month,
+                                Year = transfer.PurchaseDate == null ? -1 : (transfer.PurchaseDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().PurchaseDate == null ? "N/A" : $"{s.First().PurchaseDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().PurchaseDate == null ? "N/A" : $"{(s.First().PurchaseDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -393,14 +393,14 @@ namespace ERP.Services.ReportServices
                     summary = receives.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Month,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Month = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Month,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().ApproveDate == null ? "N/A" : $"{s.First().ApproveDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().ApproveDate == null ? "N/A" : $"{(s.First().ApproveDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -408,20 +408,20 @@ namespace ERP.Services.ReportServices
                     summary = receives.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.ReceiveDate == null ? -1 : transfer.ReceiveDate.GetValueOrDefault().Month,
-                                Year = transfer.ReceiveDate == null ? -1 : transfer.ReceiveDate.GetValueOrDefault().Year
+                                Month = transfer.ReceiveDate == null ? -1 : (transfer.ReceiveDate ?? DateTime.MinValue).Month,
+                                Year = transfer.ReceiveDate == null ? -1 : (transfer.ReceiveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().ReceiveDate == null ? "N/A" : $"{s.First().ReceiveDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().ReceiveDate == null ? "N/A" : $"{(s.First().ReceiveDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
                 case RECEIVEREPORTGROUPBY.PURCHASEYEAR:
                     summary = receives.GroupBy(transfer =>
-                            transfer.PurchaseDate == null ? -1 : transfer.PurchaseDate.GetValueOrDefault().Year)
+                            transfer.PurchaseDate == null ? -1 : (transfer.PurchaseDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -432,7 +432,7 @@ namespace ERP.Services.ReportServices
 
                 case RECEIVEREPORTGROUPBY.APPROVEYEAR:
                     summary = receives.GroupBy(transfer =>
-                            transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year)
+                            transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -443,7 +443,7 @@ namespace ERP.Services.ReportServices
 
                 case RECEIVEREPORTGROUPBY.RECEIVEYEAR:
                     summary = receives.GroupBy(transfer =>
-                            transfer.ReceiveDate == null ? -1 : transfer.ReceiveDate.GetValueOrDefault().Year)
+                            transfer.ReceiveDate == null ? -1 : (transfer.ReceiveDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -532,13 +532,13 @@ namespace ERP.Services.ReportServices
                     break;
 
                 case ISSUEREPORTGROUPBY.APPROVEDATE:
-                    summary = issues.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : transfer.ApproveDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? s.First().ApproveDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = issues.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : (transfer.ApproveDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? (s.First().ApproveDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 case ISSUEREPORTGROUPBY.HANDDATE:
-                    summary = issues.GroupBy(transfer => transfer.HandDate == null ? DateTime.MinValue.Date : transfer.HandDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().HandDate.HasValue ? s.First().HandDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = issues.GroupBy(transfer => transfer.HandDate == null ? DateTime.MinValue.Date : (transfer.HandDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().HandDate.HasValue ? (s.First().HandDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 //week
@@ -551,8 +551,8 @@ namespace ERP.Services.ReportServices
                     summary = issues.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Week = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -566,8 +566,8 @@ namespace ERP.Services.ReportServices
                     summary = issues.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.HandDate == null ? -1 : transfer.HandDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.HandDate == null ? -1 : transfer.HandDate.GetValueOrDefault().Year
+                                Week = transfer.HandDate == null ? -1 : (transfer.HandDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.HandDate == null ? -1 : (transfer.HandDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -587,14 +587,14 @@ namespace ERP.Services.ReportServices
                     summary = issues.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Month,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Month = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Month,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().ApproveDate == null ? "N/A" : $"{s.First().ApproveDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().ApproveDate == null ? "N/A" : $"{(s.First().ApproveDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -602,14 +602,14 @@ namespace ERP.Services.ReportServices
                     summary = issues.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.HandDate == null ? -1 : transfer.HandDate.GetValueOrDefault().Month,
-                                Year = transfer.HandDate == null ? -1 : transfer.HandDate.GetValueOrDefault().Year
+                                Month = transfer.HandDate == null ? -1 : (transfer.HandDate ?? DateTime.MinValue).Month,
+                                Year = transfer.HandDate == null ? -1 : (transfer.HandDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().HandDate == null ? "N/A" : $"{s.First().HandDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().HandDate == null ? "N/A" : $"{(s.First().HandDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -621,7 +621,7 @@ namespace ERP.Services.ReportServices
 
                 case ISSUEREPORTGROUPBY.APPROVEYEAR:
                     summary = issues.GroupBy(transfer =>
-                            transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year)
+                            transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -632,7 +632,7 @@ namespace ERP.Services.ReportServices
 
                 case ISSUEREPORTGROUPBY.HANDYEAR:
                     summary = issues.GroupBy(transfer =>
-                            transfer.HandDate == null ? -1 : transfer.HandDate.GetValueOrDefault().Year)
+                            transfer.HandDate == null ? -1 : (transfer.HandDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -732,18 +732,18 @@ namespace ERP.Services.ReportServices
                     break;
 
                 case TRANSFERREPORTGROUPBY.APPROVEDATE:
-                    summary = transfers.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : transfer.ApproveDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? s.First().ApproveDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = transfers.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : (transfer.ApproveDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? (s.First().ApproveDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 case TRANSFERREPORTGROUPBY.SENDDATE:
-                    summary = transfers.GroupBy(transfer => transfer.SendDate == null ? DateTime.MinValue.Date : transfer.SendDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().SendDate.HasValue ? s.First().SendDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = transfers.GroupBy(transfer => transfer.SendDate == null ? DateTime.MinValue.Date : (transfer.SendDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().SendDate.HasValue ? (s.First().SendDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 case TRANSFERREPORTGROUPBY.RECEIVEDATE:
-                    summary = transfers.GroupBy(transfer => transfer.ReceiveDate == null ? DateTime.MinValue.Date : transfer.ReceiveDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ReceiveDate.HasValue ? s.First().ReceiveDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = transfers.GroupBy(transfer => transfer.ReceiveDate == null ? DateTime.MinValue.Date : (transfer.ReceiveDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ReceiveDate.HasValue ? (s.First().ReceiveDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 //week
@@ -756,8 +756,8 @@ namespace ERP.Services.ReportServices
                     summary = transfers.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Week = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -771,8 +771,8 @@ namespace ERP.Services.ReportServices
                     summary = transfers.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.SendDate == null ? -1 : transfer.SendDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.SendDate == null ? -1 : transfer.SendDate.GetValueOrDefault().Year
+                                Week = transfer.SendDate == null ? -1 : (transfer.SendDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.SendDate == null ? -1 : (transfer.SendDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -786,8 +786,8 @@ namespace ERP.Services.ReportServices
                     summary = transfers.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.ReceiveDate == null ? -1 : transfer.ReceiveDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.ReceiveDate == null ? -1 : transfer.ReceiveDate.GetValueOrDefault().Year
+                                Week = transfer.ReceiveDate == null ? -1 : (transfer.ReceiveDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.ReceiveDate == null ? -1 : (transfer.ReceiveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -807,14 +807,14 @@ namespace ERP.Services.ReportServices
                     summary = transfers.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Month,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Month = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Month,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().ApproveDate == null ? "N/A" : $"{s.First().ApproveDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().ApproveDate == null ? "N/A" : $"{(s.First().ApproveDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -822,14 +822,14 @@ namespace ERP.Services.ReportServices
                     summary = transfers.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.SendDate == null ? -1 : transfer.SendDate.GetValueOrDefault().Month,
-                                Year = transfer.SendDate == null ? -1 : transfer.SendDate.GetValueOrDefault().Year
+                                Month = transfer.SendDate == null ? -1 : (transfer.SendDate ?? DateTime.MinValue).Month,
+                                Year = transfer.SendDate == null ? -1 : (transfer.SendDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().SendDate == null ? "N/A" : $"{s.First().SendDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().SendDate == null ? "N/A" : $"{(s.First().SendDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -837,14 +837,14 @@ namespace ERP.Services.ReportServices
                     summary = transfers.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.ReceiveDate == null ? -1 : transfer.ReceiveDate.GetValueOrDefault().Month,
-                                Year = transfer.ReceiveDate == null ? -1 : transfer.ReceiveDate.GetValueOrDefault().Year
+                                Month = transfer.ReceiveDate == null ? -1 : (transfer.ReceiveDate ?? DateTime.MinValue).Month,
+                                Year = transfer.ReceiveDate == null ? -1 : (transfer.ReceiveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().ReceiveDate == null ? "N/A" : $"{s.First().ReceiveDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().ReceiveDate == null ? "N/A" : $"{(s.First().ReceiveDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -855,7 +855,7 @@ namespace ERP.Services.ReportServices
 
                 case TRANSFERREPORTGROUPBY.APPROVEYEAR:
                     summary = transfers.GroupBy(transfer =>
-                            transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year)
+                            transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -866,7 +866,7 @@ namespace ERP.Services.ReportServices
 
                 case TRANSFERREPORTGROUPBY.SENDYEAR:
                     summary = transfers.GroupBy(transfer =>
-                            transfer.SendDate == null ? -1 : transfer.SendDate.GetValueOrDefault().Year)
+                            transfer.SendDate == null ? -1 : (transfer.SendDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -877,7 +877,7 @@ namespace ERP.Services.ReportServices
 
                 case TRANSFERREPORTGROUPBY.RECEIVEYEAR:
                     summary = transfers.GroupBy(transfer =>
-                            transfer.ReceiveDate == null ? -1 : transfer.ReceiveDate.GetValueOrDefault().Year)
+                            transfer.ReceiveDate == null ? -1 : (transfer.ReceiveDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -978,13 +978,13 @@ namespace ERP.Services.ReportServices
                     break;
 
                 case BORROWREPORTGROUPBY.APPROVEDATE:
-                    summary = borrows.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : transfer.ApproveDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? s.First().ApproveDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = borrows.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : (transfer.ApproveDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? (s.First().ApproveDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 case BORROWREPORTGROUPBY.HANDDATE:
-                    summary = borrows.GroupBy(transfer => transfer.HandDate == null ? DateTime.MinValue.Date : transfer.HandDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().HandDate.HasValue ? s.First().HandDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = borrows.GroupBy(transfer => transfer.HandDate == null ? DateTime.MinValue.Date : (transfer.HandDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().HandDate.HasValue ? (s.First().HandDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 //week
@@ -997,8 +997,8 @@ namespace ERP.Services.ReportServices
                     summary = borrows.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Week = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -1012,8 +1012,8 @@ namespace ERP.Services.ReportServices
                     summary = borrows.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.HandDate == null ? -1 : transfer.HandDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.HandDate == null ? -1 : transfer.HandDate.GetValueOrDefault().Year
+                                Week = transfer.HandDate == null ? -1 : (transfer.HandDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.HandDate == null ? -1 : (transfer.HandDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -1033,14 +1033,14 @@ namespace ERP.Services.ReportServices
                     summary = borrows.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Month,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Month = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Month,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().ApproveDate == null ? "N/A" : $"{s.First().ApproveDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().ApproveDate == null ? "N/A" : $"{(s.First().ApproveDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -1048,14 +1048,14 @@ namespace ERP.Services.ReportServices
                     summary = borrows.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.HandDate == null ? -1 : transfer.HandDate.GetValueOrDefault().Month,
-                                Year = transfer.HandDate == null ? -1 : transfer.HandDate.GetValueOrDefault().Year
+                                Month = transfer.HandDate == null ? -1 : (transfer.HandDate ?? DateTime.MinValue).Month,
+                                Year = transfer.HandDate == null ? -1 : (transfer.HandDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().HandDate == null ? "N/A" : $"{s.First().HandDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().HandDate == null ? "N/A" : $"{(s.First().HandDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -1067,7 +1067,7 @@ namespace ERP.Services.ReportServices
 
                 case BORROWREPORTGROUPBY.APPROVEYEAR:
                     summary = borrows.GroupBy(transfer =>
-                            transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year)
+                            transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -1078,7 +1078,7 @@ namespace ERP.Services.ReportServices
 
                 case BORROWREPORTGROUPBY.HANDYEAR:
                     summary = borrows.GroupBy(transfer =>
-                            transfer.HandDate == null ? -1 : transfer.HandDate.GetValueOrDefault().Year)
+                            transfer.HandDate == null ? -1 : (transfer.HandDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -1168,13 +1168,13 @@ namespace ERP.Services.ReportServices
                     break;
 
                 case MAINTENANCEREPORTGROUPBY.APPROVEDATE:
-                    summary = maintenances.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : transfer.ApproveDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? s.First().ApproveDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = maintenances.GroupBy(transfer => transfer.ApproveDate == null ? DateTime.MinValue.Date : (transfer.ApproveDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().ApproveDate.HasValue ? (s.First().ApproveDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 case MAINTENANCEREPORTGROUPBY.FIXDATE:
-                    summary = maintenances.GroupBy(transfer => transfer.FixDate == null ? DateTime.MinValue.Date : transfer.FixDate.GetValueOrDefault().Date)
-                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().FixDate.HasValue ? s.First().FixDate.GetValueOrDefault().ToShortDateString() : "N/A" });
+                    summary = maintenances.GroupBy(transfer => transfer.FixDate == null ? DateTime.MinValue.Date : (transfer.FixDate ?? DateTime.MinValue).Date)
+                         .Select(s => new { key = s.Key, count = s.Count(), value = s.First().FixDate.HasValue ? (s.First().FixDate ?? DateTime.MinValue).ToShortDateString() : "N/A" });
                     break;
 
                 //week
@@ -1187,8 +1187,8 @@ namespace ERP.Services.ReportServices
                     summary = maintenances.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Week = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -1202,8 +1202,8 @@ namespace ERP.Services.ReportServices
                     summary = maintenances.GroupBy(transfer =>
                             new
                             {
-                                Week = transfer.FixDate == null ? -1 : transfer.FixDate.GetValueOrDefault().DayOfYear / 7,
-                                Year = transfer.FixDate == null ? -1 : transfer.FixDate.GetValueOrDefault().Year
+                                Week = transfer.FixDate == null ? -1 : (transfer.FixDate ?? DateTime.MinValue).DayOfYear / 7,
+                                Year = transfer.FixDate == null ? -1 : (transfer.FixDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
@@ -1223,14 +1223,14 @@ namespace ERP.Services.ReportServices
                     summary = maintenances.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Month,
-                                Year = transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year
+                                Month = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Month,
+                                Year = transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().ApproveDate == null ? "N/A" : $"{s.First().ApproveDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().ApproveDate == null ? "N/A" : $"{(s.First().ApproveDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -1238,14 +1238,14 @@ namespace ERP.Services.ReportServices
                     summary = maintenances.GroupBy(transfer =>
                             new
                             {
-                                Month = transfer.FixDate == null ? -1 : transfer.FixDate.GetValueOrDefault().Month,
-                                Year = transfer.FixDate == null ? -1 : transfer.FixDate.GetValueOrDefault().Year
+                                Month = transfer.FixDate == null ? -1 : (transfer.FixDate ?? DateTime.MinValue).Month,
+                                Year = transfer.FixDate == null ? -1 : (transfer.FixDate ?? DateTime.MinValue).Year
                             })
                          .Select(s => new
                          {
                              key = s.Key,
                              count = s.Count(),
-                             value = s.First().FixDate == null ? "N/A" : $"{s.First().FixDate.GetValueOrDefault().ToString("MMMM")}, {s.Key.Year}"
+                             value = s.First().FixDate == null ? "N/A" : $"{(s.First().FixDate ?? DateTime.MinValue).ToString("MMMM")}, {s.Key.Year}"
                          });
                     break;
 
@@ -1257,7 +1257,7 @@ namespace ERP.Services.ReportServices
 
                 case MAINTENANCEREPORTGROUPBY.APPROVEYEAR:
                     summary = maintenances.GroupBy(transfer =>
-                            transfer.ApproveDate == null ? -1 : transfer.ApproveDate.GetValueOrDefault().Year)
+                            transfer.ApproveDate == null ? -1 : (transfer.ApproveDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,
@@ -1268,7 +1268,7 @@ namespace ERP.Services.ReportServices
 
                 case MAINTENANCEREPORTGROUPBY.FIXYEAR:
                     summary = maintenances.GroupBy(transfer =>
-                            transfer.FixDate == null ? -1 : transfer.FixDate.GetValueOrDefault().Year)
+                            transfer.FixDate == null ? -1 : (transfer.FixDate ?? DateTime.MinValue).Year)
                         .Select(s => new
                         {
                             key = s.Key,

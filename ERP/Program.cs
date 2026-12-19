@@ -54,8 +54,7 @@ builder.Services.AddAuthorization(options =>
     options.FallbackPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
         .RequireAuthenticatedUser().RequireRole("Employee").Build();
 });
-builder.Services.AddDbContext<DataContext>((services, options) =>
-    options.UseSqlServer(services.GetRequiredService<RuntimeSettings>().ConnectionString));
+builder.Services.AddApplicationDatabase();
 builder.Services.AddAppServices();
 
 var app = builder.Build();

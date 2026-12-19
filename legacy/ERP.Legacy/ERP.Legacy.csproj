@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>$(DefineConstants);LEGACY_SQLSERVER</DefineConstants>
+  </PropertyGroup>
+  <Import Project="../../ERP/ApplicationPackages.props" />
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.34" />
+    <Compile Include="../../ERP/**/*.cs" Exclude="../../ERP/bin/**;../../ERP/obj/**;../../ERP/client/**" />
+  </ItemGroup>
+</Project>

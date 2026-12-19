@@ -3,5 +3,25 @@
     "license": "Apache-2.0",
     "source": "https://raw.githubusercontent.com/xunit/xunit/master/license.txt",
     "note": "The 2.0.3 nuspec uses this legacy licenseUrl rather than an SPDX expression. Its upstream notice and the abstractions repository identify Apache-2.0. Reviewed 2026-11-25."
+  },
+  "nuget:system.codedom@4.4.0": {
+    "license": "MIT",
+    "source": "https://www.nuget.org/packages/system.codedom/4.4.0",
+    "note": "Legacy nuspec has licenseUrl only. Reviewed bundled LICENSE.TXT declaring MIT, copyright .NET Foundation and Contributors; sha256=d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b. Reviewed 2026-12-17."
+  },
+  "nuget:system.memory@4.5.4": {
+    "license": "MIT",
+    "source": "https://www.nuget.org/packages/system.memory/4.5.4",
+    "note": "Legacy nuspec has licenseUrl only. Reviewed bundled LICENSE.TXT declaring MIT, copyright .NET Foundation and Contributors; sha256=d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b. Reviewed 2026-12-17."
+  },
+  "nuget:system.numerics.vectors@4.5.0": {
+    "license": "MIT",
+    "source": "https://www.nuget.org/packages/system.numerics.vectors/4.5.0",
+    "note": "Legacy nuspec has licenseUrl only. Reviewed bundled LICENSE.TXT declaring MIT, copyright .NET Foundation and Contributors; sha256=d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b. Reviewed 2026-12-17."
+  },
+  "nuget:system.threading.tasks.extensions@4.5.4": {
+    "license": "MIT",
+    "source": "https://www.nuget.org/packages/system.threading.tasks.extensions/4.5.4",
+    "note": "Legacy nuspec has licenseUrl only. Reviewed bundled LICENSE.TXT declaring MIT, copyright .NET Foundation and Contributors; sha256=d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b. Reviewed 2026-12-17."
   }
 }

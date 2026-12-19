@@ -20,8 +20,8 @@ namespace ERP.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<UserRole>> Get(int id)
         {
-            var role = context.UserRoles.Where(role => role.RoleId == id)
-               .FirstOrDefault();
+            var role = await context.UserRoles.Where(role => role.RoleId == id)
+               .FirstOrDefaultAsync();
 
             if (role == null) return NotFound("Role Not Found.");
 

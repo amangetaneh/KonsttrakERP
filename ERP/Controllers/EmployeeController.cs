@@ -39,9 +39,9 @@ namespace ERP.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Employee>> GetById(int id)
         {
-            var employee = context.Employees
+            var employee = await context.Employees
                 .Where(employee => employee.EmployeeId == id)
-                .FirstOrDefault();
+                .FirstOrDefaultAsync();
 
             if (employee == null) return NotFound("Employee Not Found.");
 

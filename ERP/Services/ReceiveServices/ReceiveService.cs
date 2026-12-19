@@ -31,7 +31,7 @@ namespace ERP.Services.ReceiveServices
         {
             //if (UserAccount != null && UserAccount.UserRole.CanViewPurchase != 1) return Forbid();
 
-            var receive = _context.Receives.Where(receive => receive.ReceiveId == id)
+            var receive = await _context.Receives.Where(receive => receive.ReceiveId == id)
                .Include(receive => receive.ReceivedBy)
                .Include(receive => receive.ApprovedBy)
                .Include(receive => receive.DeliveredBy)
@@ -40,7 +40,7 @@ namespace ERP.Services.ReceiveServices
                .ThenInclude(item => item.Material)
                .Include(receive => receive.ReceiveItems)
                .ThenInclude(receiveItem => receiveItem.Item.Equipment)
-               .FirstOrDefault();
+               .FirstOrDefaultAsync();
 
             if (receive == null) throw new KeyNotFoundException("Receive Not Found.");
 

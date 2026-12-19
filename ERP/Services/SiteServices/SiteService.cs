@@ -15,8 +15,8 @@ namespace ERP.Services.SiteServices
 
         public async Task<Site> GetOne(int id)
         {
-            var site = _context.Sites.Where(s => s.SiteId == id)
-                       .FirstOrDefault();
+            var site = await _context.Sites.Where(s => s.SiteId == id)
+                       .FirstOrDefaultAsync();
 
             if (site == null) throw new KeyNotFoundException("Site Not Found.");
 

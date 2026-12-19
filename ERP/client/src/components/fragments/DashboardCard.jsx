@@ -1,7 +1,10 @@
 import { useState } from "react";
-import ReactCardFlip from "react-card-flip";
+import ReactCardFlipModule from "react-card-flip";
 import { Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
+
+// The package publishes a CommonJS default; production and test loaders unwrap it differently.
+const ReactCardFlip = ReactCardFlipModule.default ?? ReactCardFlipModule;
 
 function DashboardCard({ img, title, links }) {
   const [flipped, setFlipped] = useState(false);

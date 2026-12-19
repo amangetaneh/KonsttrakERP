@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# Exact SPDX equivalents of the names in the supplied Schedule 1; not a legal opinion.
+# Internal comparison list only; no supplied Schedule 1 or program approval is asserted.
 LISTED = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "Zlib", "BSL-1.0", "PostgreSQL", "Unlicense", "CC0-1.0", "CC-BY-4.0", "MPL-2.0", "EPL-2.0", "CC-BY-SA-4.0"}
 
 
@@ -24,6 +24,7 @@ def read_license_file(path, package_name):
 
 def inventory(args_check=False):
     overrides = json.loads((ROOT / "docs/license-overrides.json").read_text())
+    retained = {r["package"]: r for r in json.loads((ROOT / "docs/dependency-licenses.json").read_text())["packages"]}
     packages = {}
     npm = json.loads((ROOT / "ERP/client/package-lock.json").read_text())
     for location, metadata in npm["packages"].items():
@@ -38,8 +39,10 @@ def inventory(args_check=False):
         }
         packages[key] = record
     cache_dirs = set()
-    projects = ["ERP", "tests/ERP.Tests", "tests/ERP.SqlServer.Tests"]
+    projects = ["ERP", "tests/ERP.Tests", "legacy/ERP.Legacy", "tests/ERP.SqlServer.Tests"]
     for project in projects:
+        if not (ROOT / project / "obj/project.assets.json").is_file():
+            continue
         assets = json.loads((ROOT / project / "obj/project.assets.json").read_text())
         cache_dirs.update(Path(folder) for folder in assets["packageFolders"])
     for project in projects:
@@ -50,10 +53,18 @@ def inventory(args_check=False):
                     continue
                 version = metadata["resolved"]
                 key = "nuget:" + name.lower() + "@" + version
+                delivery = "legacy" if project.startswith(("legacy/", "tests/ERP.SqlServer")) else "default-postgresql"
                 if key in packages:
+                    packages[key]["deliveryScopes"] = sorted(set(packages[key]["deliveryScopes"] + [delivery]))
                     if project == "ERP": packages[key]["scope"] = "application"
                     continue
                 folder = next((base / name.lower() / version for base in cache_dirs if (base / name.lower() / version / (name.lower() + ".nuspec")).is_file()), None)
+                if folder is None and delivery == "legacy" and key in retained:
+                    record = dict(retained[key])
+                    record.pop("schedule1", None)
+                    record["deliveryScopes"] = [delivery]
+                    packages[key] = record
+                    continue
                 if folder is None:
                     raise ValueError(f"Restore packages before checking licenses: {name} {version}")
                 doc = ET.parse(folder / (name.lower() + ".nuspec"))
@@ -80,31 +91,31 @@ def inventory(args_check=False):
                     license_id, source = overrides[key]["license"], overrides[key]["source"]
                     evidence = overrides[key]["note"]
                 if license_id == "UNKNOWN": raise ValueError(f"Unresolved license: {key}")
-                packages[key] = {"package": key, "license": license_id, "scope": "application" if project == "ERP" else "development", "source": source, "evidence": evidence}
+                packages[key] = {"package": key, "license": license_id, "scope": "application" if project == "ERP" else "development", "source": source, "evidence": evidence, "deliveryScopes": [delivery]}
     for record in packages.values():
-        record["schedule1"] = "listed" if record["license"] in LISTED else "requires-clarification"
+        record["internalComparison"] = "listed" if record["license"] in LISTED else "requires-clarification"
     return sorted(packages.values(), key=lambda record: record["package"])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the committed inventory is current")
-    parser.add_argument("--strict-policy", action="store_true", help="also fail for license names not explicitly listed in Schedule 1")
+    parser.add_argument("--strict-policy", action="store_true", help="also fail for names outside the internal comparison list (not program policy)")
     args = parser.parse_args()
     try:
         records = inventory(args.check)
     except (ValueError, OSError) as error:
         parser.exit(1, str(error) + "\n")
-    content = json.dumps({"schemaVersion": 1, "packages": records}, indent=2) + "\n"
+    content = json.dumps({"schemaVersion": 2, "packages": records}, indent=2) + "\n"
     output = ROOT / "docs/dependency-licenses.json"
     if args.check:
         if not output.exists() or output.read_text() != content:
             parser.exit(1, "Dependency license inventory is stale. Run make licenses and review the changes.\n")
     else:
         output.write_text(content)
-    pending = [row for row in records if row["schedule1"] != "listed"]
+    pending = [row for row in records if row["internalComparison"] != "listed"]
     counts = Counter(row["license"] for row in pending)
-    print(f"Reviewed {len(records)} locked package versions; {len(pending)} license declarations need program-specific clarification: {dict(counts)}.")
+    print(f"Reviewed {len(records)} locked package versions; {len(pending)} license declarations fall outside the internal comparison list: {dict(counts)}.")
     print("Unlisted names are disclosed in the inventory; they are not automatically classified as prohibited or approved.")
     return int(bool(pending) and args.strict_policy)
 

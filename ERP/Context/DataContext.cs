@@ -6,10 +6,12 @@ namespace ERP.Context
     public class DataContext : DbContext
     {
         public DataContext(DbContextOptions<DataContext> options)
-            : base(options)
+            : this((DbContextOptions)options)
         {
 
         }
+
+        protected DataContext(DbContextOptions options) : base(options) { }
 
         public DbSet<Material> Materials { get; set; }
 

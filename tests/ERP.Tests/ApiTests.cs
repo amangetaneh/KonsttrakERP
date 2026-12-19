@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -37,6 +36,27 @@ namespace ERP.Tests
             Assert.True(data.GetProperty("userRole").GetProperty("isAdmin").GetBoolean());
             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", data.GetProperty("token").GetString());
             Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/employee")).StatusCode);
+            var employeeId = data.GetProperty("employee").GetProperty("employeeId").GetInt32();
+            var roleId = data.GetProperty("userRole").GetProperty("roleId").GetInt32();
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync($"/api/employee/{employeeId}")).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync($"/api/userrole/{roleId}")).StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/employee/2147483647")).StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/userrole/2147483647")).StatusCode);
+            Assert.False(string.IsNullOrWhiteSpace(await client.GetStringAsync("/api/notification/now")));
+        }
+
+        [Fact]
+        public async Task SwaggerDescribesTheApiAndBearerAuthentication()
+        {
+            await using var factory = new ApiFactory();
+            using var client = factory.CreateClient();
+            var document = await client.GetFromJsonAsync<JsonElement>("/swagger/v1/swagger.json");
+            Assert.True(document.GetProperty("paths").GetProperty("/api/Authorization/login").TryGetProperty("post", out _));
+            var bearer = document.GetProperty("components").GetProperty("securitySchemes").GetProperty("Bearer");
+            Assert.Equal("http", bearer.GetProperty("type").GetString());
+            Assert.Equal("bearer", bearer.GetProperty("scheme").GetString());
+            Assert.Equal("JWT", bearer.GetProperty("bearerFormat").GetString());
+            Assert.Equal(0, document.GetProperty("security")[0].GetProperty("Bearer").GetArrayLength());
         }
 
         [Fact]
@@ -72,7 +92,7 @@ namespace ERP.Tests
             builder.UseEnvironment("Development");
             builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["ConnectionStrings:DefaultConnection"] = "Server=localhost;Database=synthetic-tests",
+                ["ConnectionStrings:DefaultConnection"] = "Host=localhost;Database=synthetic-tests",
                 ["AppSettings:Token"] = new string('t', 64),
                 ["Cors:AllowedOrigins"] = "http://localhost:5173"
             }));
@@ -80,7 +100,7 @@ namespace ERP.Tests
             builder.ConfigureTestServices(services =>
             {
                 services.RemoveAll<DbContextOptions<DataContext>>();
-                services.RemoveAll<IDbContextOptionsConfiguration<DataContext>>();
+                services.RemoveAll<DataContext>();
                 services.AddDbContext<DataContext>(options => options.UseInMemoryDatabase(databaseName));
             });
         }

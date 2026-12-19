@@ -80,7 +80,7 @@ namespace ERP.Controllers
         }
 
         [HttpGet("now")]
-        public async Task<ActionResult<string>> Now()
+        public ActionResult<string> Now()
         {
             return Ok(DateTime.Now.ToString());
         }

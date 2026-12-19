@@ -28,7 +28,7 @@ namespace ERP.Services.PurchaseServices
         {
             //if (UserAccount != null && UserAccount.UserRole.CanViewPurchase != 1) return Forbid();
 
-            var purchase = _context.Purchases.Where(purchase => purchase.PurchaseId == id)
+            var purchase = await _context.Purchases.Where(purchase => purchase.PurchaseId == id)
                .Include(purchase => purchase.RequestedBy)
                .Include(purchase => purchase.CheckedBy)
                .Include(purchase => purchase.ApprovedBy)
@@ -38,7 +38,7 @@ namespace ERP.Services.PurchaseServices
                .ThenInclude(item => item.Material)
                .Include(purchase => purchase.PurchaseItems)
                .ThenInclude(purchaseItem => purchaseItem.Item.Equipment)
-               .FirstOrDefault();
+               .FirstOrDefaultAsync();
 
             if (purchase == null) throw new KeyNotFoundException("Purchase Not Found.");
 

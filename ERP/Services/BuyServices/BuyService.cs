@@ -29,7 +29,7 @@ namespace ERP.Services.BuyServices
         {
             //if (UserAccount != null && UserAccount.UserRole.CanViewbuy != 1) return Forbid();
 
-            var buy = _context.Buys.Where(buy => buy.BuyId == id)
+            var buy = await _context.Buys.Where(buy => buy.BuyId == id)
                .Include(buy => buy.RequestedBy)
                .Include(buy => buy.CheckedBy)
                .Include(buy => buy.ApprovedBy)
@@ -39,7 +39,7 @@ namespace ERP.Services.BuyServices
                .ThenInclude(item => item.Material)
                .Include(buy => buy.BuyItems)
                .ThenInclude(buyItem => buyItem.Item.Equipment)
-               .FirstOrDefault();
+               .FirstOrDefaultAsync();
 
             if (buy == null) throw new KeyNotFoundException("Buy Not Found.");
 

@@ -450,39 +450,39 @@ namespace ERP.Services.NotificationServices
             switch (type)
             {
                 case NOTIFICATIONTYPE.TRANSFER:
-                    await MakeContentTransfer(status, actionId);
+                    MakeContentTransfer(status, actionId);
                     break;
 
                 case NOTIFICATIONTYPE.ISSUE:
-                    await MakeContentIssue(status, actionId);
+                    MakeContentIssue(status, actionId);
                     break;
 
                 case NOTIFICATIONTYPE.PURCHASE:
-                    await MakeContentPurchase(status, actionId);
+                    MakeContentPurchase(status, actionId);
                     break;
 
                 case NOTIFICATIONTYPE.BULKPURCHASE:
-                    await MakeContentBulkPurchase(status, actionId);
+                    MakeContentBulkPurchase(status, actionId);
                     break;
 
                 case NOTIFICATIONTYPE.BORROW:
-                    await MakeContentBorrow(status, actionId);
+                    MakeContentBorrow(status, actionId);
                     break;
 
                 case NOTIFICATIONTYPE.RECEIVE:
-                    await MakeContentReceive(status, actionId);
+                    MakeContentReceive(status, actionId);
                     break;
 
                 case NOTIFICATIONTYPE.MAINTENANCE:
-                    await MakeContentMaintainance(status, actionId);
+                    MakeContentMaintainance(status, actionId);
                     break;
 
                 case NOTIFICATIONTYPE.RETURN:
-                    await MakeContentReturn(status, actionId);
+                    MakeContentReturn(status, actionId);
                     break;
 
                 case NOTIFICATIONTYPE.BUY:
-                    await MakeContentBuy(status, actionId);
+                    MakeContentBuy(status, actionId);
                     break;
 
                 case NOTIFICATIONTYPE.MINEQUIPMENT:
@@ -526,7 +526,7 @@ namespace ERP.Services.NotificationServices
             notification.Content = $"{itemName} Available in Stock Is Less Than The Minimum Stock At {siteName}";
         }
 
-        private async Task MakeContentTransfer(int status, int actionId)
+        private void MakeContentTransfer(int status, int actionId)
         {
 
             switch (status)
@@ -559,7 +559,7 @@ namespace ERP.Services.NotificationServices
             }
         }
 
-        private async Task MakeContentIssue(int status, int actionId)
+        private void MakeContentIssue(int status, int actionId)
         {
             switch (status)
             {
@@ -586,7 +586,7 @@ namespace ERP.Services.NotificationServices
             }
         }
 
-        private async Task MakeContentPurchase(int status, int actionId)
+        private void MakeContentPurchase(int status, int actionId)
         {
             switch (status)
             {
@@ -628,7 +628,7 @@ namespace ERP.Services.NotificationServices
             }
         }
 
-        private async Task MakeContentBulkPurchase(int status, int actionId)
+        private void MakeContentBulkPurchase(int status, int actionId)
         {
             switch (status)
             {
@@ -659,7 +659,7 @@ namespace ERP.Services.NotificationServices
             }
         }
 
-        private async Task MakeContentBuy(int status, int actionId)
+        private void MakeContentBuy(int status, int actionId)
         {
             switch (status)
             {
@@ -696,7 +696,7 @@ namespace ERP.Services.NotificationServices
             }
         }
 
-        private async Task MakeContentReceive(int status, int actionId)
+        private void MakeContentReceive(int status, int actionId)
         {
             switch (status)
             {
@@ -718,7 +718,7 @@ namespace ERP.Services.NotificationServices
             }
         }
 
-        private async Task MakeContentBorrow(int status, int actionId)
+        private void MakeContentBorrow(int status, int actionId)
         {
             switch (status)
             {
@@ -745,7 +745,7 @@ namespace ERP.Services.NotificationServices
             }
         }
 
-        private async Task MakeContentMaintainance(int status, int actionId)
+        private void MakeContentMaintainance(int status, int actionId)
         {
             switch (status)
             {
@@ -772,7 +772,7 @@ namespace ERP.Services.NotificationServices
             }
         }
 
-        private async Task MakeContentReturn(int status, int actionId)
+        private void MakeContentReturn(int status, int actionId)
         {
             notification.Title = "Borrowed Items Returned";
             notification.Content = $"Borrowed Equipments Are Returned With Return No: {actionId}";

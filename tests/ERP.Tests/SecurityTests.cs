@@ -45,7 +45,7 @@ namespace ERP.Tests
             Assert.Throws<InvalidOperationException>(() => RuntimeSettings.FromConfiguration(Config(key, "http://localhost:5173", "CHANGE_ME")));
         }
 
-        private static IConfiguration Config(string? token, string origins = "http://localhost:5173", string connection = "Server=localhost;Database=synthetic") =>
+        private static IConfiguration Config(string? token, string origins = "http://localhost:5173", string connection = "Host=localhost;Database=synthetic") =>
             new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["AppSettings:Token"] = token,

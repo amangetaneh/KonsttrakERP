@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,18 +14,34 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: ERP/client/package-lock.json
+      - run: npm install --global npm@10.9.9
+      - run: test "$(npm --version)" = "10.9.9"
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: global.json
       - run: make install
       - run: make check
+      # Online provisioning, not offline/assigned-desktop evidence. No system cluster is started.
+      - name: Provision public PostgreSQL 18 binaries
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          curl --fail --silent --show-error https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /tmp/pgdg.asc
+          gpg --show-keys --with-colons /tmp/pgdg.asc | grep -q 'B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'
+          sudo install -m 644 /tmp/pgdg.asc /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+          echo 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update
+          sudo mkdir -p /etc/postgresql-common
+          echo 'create_main_cluster = false' | sudo tee /etc/postgresql-common/createcluster.conf
+          sudo apt-get install -y postgresql-18 postgresql-client-18
+          /usr/lib/postgresql/18/bin/postgres --version
+      - run: make PG_BIN=/usr/lib/postgresql/18/bin test-relational
       - run: python3 scripts/check-secrets.py
   sql-server:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
-      - run: dotnet restore tests/ERP.SqlServer.Tests/ERP.SqlServer.Tests.csproj --locked-mode
+          global-json-file: global.json
+      - run: make install-legacy build-legacy lint-legacy
       - run: make test-sql
