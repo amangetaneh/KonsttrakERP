@@ -1,8 +1,8 @@
 # ERP client
 
-React inventory and equipment management UI, built with Vite. Node.js 24 is required.
+React inventory and equipment management UI, built with Vite. Use Node.js 22.24.0 and npm 10.9.9, as pinned by the project.
 
-Follow the [root README](../../README.md) for SQL Server setup, the root `.env.example`, and the two-terminal development workflow. From the repository root:
+Follow the [root README](../../README.md) for PostgreSQL setup, the root `.env.example`, and the two-terminal development workflow. SQL Server is an optional legacy path. From the repository root:
 
 ```sh
 make install

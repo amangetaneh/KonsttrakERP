@@ -3,6 +3,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("prepare_session", ROOT / "scripts/prepare-session.py")
@@ -43,6 +44,42 @@ class SessionExportTests(unittest.TestCase):
             module.export_session(self.source, self.source / "session")
         with self.assertRaises(ValueError):
             module.export_session(self.source, self.source)
+
+    def test_excludes_tracked_ignored_editor_settings_before_reading(self):
+        private_names = [
+            ".vscode/launch.json",
+            "ERP/client/.vscode/settings.json",
+            ".idea/workspace.xml",
+            "ERP/client/.idea/workspace.xml",
+        ]
+        private_paths = {self.source / name for name in private_names}
+        for path in private_paths:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("synthetic editor setting\n")
+        (self.source / "README.md").write_text("Demo project\n")
+        (self.source / ".env.example").write_text("DEMO=placeholder\n")
+        subprocess.run(["git", "-C", str(self.source), "add", "."], check=True)
+        # Ignore rules do not remove previously tracked files from --cached.
+        (self.source / ".gitignore").write_text(".vscode/\n.idea/\n")
+        selected = subprocess.check_output([
+            "git", "-C", str(self.source), "ls-files", "--cached", "--others", "--exclude-standard", "-z"
+        ]).decode().split("\0")
+        for name in private_names:
+            self.assertIn(name, selected)
+
+        read_bytes = Path.read_bytes
+
+        def read_public_only(path):
+            self.assertNotIn(path, private_paths, "Editor settings must be excluded before scanning")
+            return read_bytes(path)
+
+        output = Path(self.temp.name) / "session"
+        with patch.object(Path, "read_bytes", read_public_only):
+            module.export_session(self.source, output)
+        for name in private_names:
+            self.assertFalse((output / name).exists())
+        self.assertEqual((output / "README.md").read_text(), "Demo project\n")
+        self.assertEqual((output / ".env.example").read_text(), "DEMO=placeholder\n")
 
     def test_refuses_hardcoded_credentials_before_creating_output(self):
         (self.source / "settings.json").write_text('{"Token":"test-fixture-value-not-a-valid-credential"}')  # synthetic scanner fixture

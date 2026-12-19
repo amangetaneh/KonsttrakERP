@@ -14,7 +14,9 @@ spec.loader.exec_module(secret_check)
 
 def protected(name):
     path = Path(name)
-    if any(part in {".git", ".aws", ".ssh", "node_modules", "bin", "obj", "dist", "__pycache__"} for part in path.parts):
+    # --cached includes tracked files even when their directories are ignored.
+    # Reject local editor settings before any content scan or copy.
+    if any(part in {".git", ".aws", ".ssh", ".vscode", ".idea", "node_modules", "bin", "obj", "dist", "__pycache__"} for part in path.parts):
         return True
     if path.name.startswith(".env") and path.name != ".env.example":
         return True

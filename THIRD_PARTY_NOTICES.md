@@ -18,7 +18,7 @@ Run `python3 scripts/check-licenses.py --strict-policy` to turn any such declara
 
 Regeneration on 2026-12-18 preserved all 545 records and existing license texts/overrides byte-for-byte. Normal inventory validation passes; strict policy fails on five declarations: `@csstools/color-helpers@6.1.3` and `@csstools/css-syntax-patches-for-csstree@1.1.17` (MIT-0), `@isaacs/nonrecursive-glob-match@1.1.0` and `minimatch@11.0.13` (BlueOak-1.0.0), and `Microsoft.Data.SqlClient.SNI.runtime@5.1.2` (Microsoft terms, recorded as `LicenseRef-microsoft-data-sqlclient-sni-runtime`). No program approval or relicense is implied.
 
-The 545-record inventory covers the locked application/test package graph. Separately supplied SDK, Node/npm, EF tool, PostgreSQL, OS libraries, browser/automation assets and fonts require their own delivery/license records. Source-only exports contain no such package payload. Preserve upstream notices in any separately assembled offline bundle; final package-policy and size review remains slice23.
+The 545-record inventory covers the locked application/test package graph. Separately supplied SDK, Node/npm, EF tool, PostgreSQL, OS libraries, browser/automation assets and fonts require their own delivery/license records. Source-only exports contain no such package payload. Preserve upstream notices in any separately assembled offline bundle. Review the complete offline package's contents, redistribution terms and compressed size before delivery.
 
 ## STEP2A delivery scopes
 
