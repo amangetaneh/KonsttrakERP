@@ -407,6 +407,7 @@ node_modules/
 *.sqlite3-*
 
 # Private working notes and tool-local settings
+.plan/
 private/
 .private/
 session-recordings/
